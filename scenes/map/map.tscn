@@ -12,7 +12,10 @@ player_starting_pos = Vector2(0, 0)
 player_starting_zoom = Vector2(1, 1)
 
 [node name="Lvl1" type="Node2D" parent="." unique_id=727593971]
+visible = false
 
 [node name="Lvl2" type="Node2D" parent="." unique_id=1287236093]
+visible = false
 
 [node name="Lvl3" type="Node2D" parent="." unique_id=23585408]
+visible = false

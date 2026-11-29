@@ -1,3 +1,4 @@
+@tool
 extends Node2D
 class_name Map
 
@@ -19,21 +20,28 @@ enum Levels {
 	Levels.Lvl3: $Lvl3
 }
 
-var current_level: Levels = Levels.TestingMap
+@export var current_level: Levels = Levels.TestingMap:
+	set(value):
+		current_level = value
+		if is_node_ready():
+			_apply_lvl_visibility(value)
+			level_changed.emit(value)
 
+func _ready() -> void:
+	_apply_lvl_visibility(current_level)
 
 func change_level(to: Levels) -> void:
+	current_level = to
+
+func _apply_lvl_visibility(to: Levels) -> void:
 	var level_node: Node = level_nodes.get(to, null)
 	if not level_node: return
 	
-	for node in level_nodes:
+	for node in level_nodes.values():
 		if node == level_node:
 			node.visible = true
 		else:
 			node.visible = false
-	
-	current_level = to
-	level_changed.emit(to)
 
 func spawn_ice(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
 	var level_node: Node2D = level_nodes.get(current_level, null)
@@ -44,3 +52,13 @@ func spawn_ice(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
 	ice.scale = _scale
 	ice.rotation_degrees = _rotation_deg
 	level_node.add_child(ice)
+
+func spawn_dirt(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
+	var lvl_node: Node2D = level_nodes.get(current_level, null)
+	if not lvl_node: return
+	
+	var dirt: DirtGameObject = DirtGameObject.new()
+	dirt.global_position = pos
+	dirt.scale = _scale
+	dirt.rotation_degrees = _rotation_deg
+	lvl_node.add_child(dirt)
