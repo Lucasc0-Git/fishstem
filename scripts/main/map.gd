@@ -13,7 +13,7 @@ enum Levels {
 }
 
 @onready var level_nodes: Dictionary = {
-	Levels.TestingMap: $TestingMap2,
+	Levels.TestingMap: $TestingMap,
 	Levels.Lvl1: $Lvl1,
 	Levels.Lvl2: $Lvl2,
 	Levels.Lvl3: $Lvl3

@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c5n4qu77ld4hq"]
+
+[ext_resource type="PackedScene" uid="uid://cgcaxx5je1btk" path="res://scenes/map/level.tscn" id="1_l5mn2"]
+[ext_resource type="Texture2D" uid="uid://chm5dv8vvr7fw" path="res://textures/testing-bg.png" id="2_kfmdn"]
+[ext_resource type="PackedScene" uid="uid://bvc8dnr0m0vuh" path="res://scenes/objects/ice.tscn" id="3_cdbcj"]
+[ext_resource type="PackedScene" uid="uid://cew4fihkxxha6" path="res://scenes/objects/dirt.tscn" id="4_32ge2"]
+
+[sub_resource type="Gradient" id="Gradient_scl2d"]
+offsets = PackedFloat32Array(0.39156628, 1)
+colors = PackedColorArray(0.0006922887, 0.11120824, 0.48463523, 1, 0, 0.57254905, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kfmdn"]
+gradient = SubResource("Gradient_scl2d")
+width = 200
+height = 200
+fill_from = Vector2(0.76521736, 1)
+
+[node name="TestingMap" unique_id=307035010 instance=ExtResource("1_l5mn2")]
+lvl_boundaries = Rect2(-2000, -1300, 5000, 2500)
+player_starting_pos = null
+player_starting_zoom = null
+
+[node name="TestingMapBG" type="TextureRect" parent="." index="0" unique_id=1513153917]
+visible = false
+offset_left = -10000.0
+offset_top = -3000.0
+offset_right = 10000.0
+offset_bottom = 3000.0
+texture = SubResource("GradientTexture2D_kfmdn")
+
+[node name="TextureRect2" type="TextureRect" parent="." index="1" unique_id=1377771530]
+offset_left = -979.0
+offset_top = -294.0
+offset_right = 2021.0
+offset_bottom = 706.0
+texture = ExtResource("2_kfmdn")
+
+[node name="Ice" parent="." index="2" unique_id=405931296 instance=ExtResource("3_cdbcj")]
+position = Vector2(1750, 314)
+scale = Vector2(0.5, 0.5)
+
+[node name="Ice2" parent="." index="3" unique_id=1469609338 instance=ExtResource("3_cdbcj")]
+position = Vector2(567, 393)
+scale = Vector2(0.5, 0.5)
+
+[node name="Dirt" parent="." index="4" unique_id=1431504748 instance=ExtResource("4_32ge2")]
+position = Vector2(130, 268)
+
+[node name="Dirt2" parent="." index="5" unique_id=1376245278 instance=ExtResource("4_32ge2")]
+position = Vector2(-775, 154)
