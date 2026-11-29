@@ -124,7 +124,11 @@ func _erase_circle_at(screen_pos: Vector2) -> bool:
 func _update_brush_size() -> void:
 	current_cleaning_radius = base_cursor_cleaning_radius
 	if ShopManager.has_upgrade("upgrade_brush_size_1"):
-		brush_size_modifier = 2.0
+		brush_size_modifier += 0.5
+	if ShopManager.has_upgrade("upgrade_brush_size_2"):
+		brush_size_modifier += 0.6
+	# And so on
+	
 	current_cleaning_radius *= brush_size_modifier
 
 func _on_shop_item_purchased(_id: String) -> void:
