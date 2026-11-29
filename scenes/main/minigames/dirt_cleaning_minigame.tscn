@@ -28,7 +28,7 @@ dirt_bg_clean_alpha = 0.0
 dirt_color = Color(0, 0.334, 0, 1)
 base_cursor_cleaning_radius = 15.0
 margin = 50.0
-pixel_scale = 2
+pixel_scale = 1
 
 [node name="OceanBG" type="TextureRect" parent="." index="2" unique_id=708553342]
 unique_name_in_owner = true

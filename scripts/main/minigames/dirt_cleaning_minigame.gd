@@ -8,7 +8,7 @@ class_name DirtCleaningMinigame
 
 @export var base_cursor_cleaning_radius: float = 15.0
 @export var margin: float = 50.0 # For keeping points off the screen edge
-@export var pixel_scale: int = 2
+@export var pixel_scale: int = 1
 
 @onready var dirt_bg_texture_rect: TextureRect = %DirtLayerBG
 @onready var texture_rect: TextureRect = %DirtLayer
@@ -24,7 +24,10 @@ var last_mouse_pos: Vector2
 var brush_size_modifier: float = 1.0
 var current_cleaning_radius: float = 15.0
 
-func _ready() -> void:
+func start_minigame(config: Dictionary = {}) -> void:
+	if config.has("light_level"):
+		GameManager.main.set_light_level(config.get("light_level", Constants.LightLevels.BRIGHT))
+	
 	texture_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	erased_color = Color(dirt_color.r, dirt_color.g, dirt_color.b, 0.0)
 	

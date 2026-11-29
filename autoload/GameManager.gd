@@ -10,7 +10,6 @@ var dna: int = 0
 
 signal dna_changed()
 
-
 func _ready() -> void:
 	get_viewport().use_hdr_2d = true
 	get_window().hdr_output_requested = true

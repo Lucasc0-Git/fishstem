@@ -2,7 +2,7 @@
 extends Node2D
 class_name Level
 
-@export var light_level: float = 1.0 ## Not sure how will I apply ts, so for now its float
+@export var light_level: Constants.LightLevels = Constants.LightLevels.BRIGHT ## Not sure how will I apply ts, so for now its float
 @export var lvl_boundaries: Rect2 = Rect2():
 	set(value):
 		lvl_boundaries = value

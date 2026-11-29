@@ -12,6 +12,8 @@ const TILE_HALF_BROKEN = Vector2(2, 0)
 const TILE_BROKEN = Vector2(0, 0)
 
 func start_minigame(config: Dictionary = {}) -> void:
+	if config.has("light_level"):
+		GameManager.main.set_light_level(config.get("light_level", Constants.LightLevels.BRIGHT))
 	_register_ice_tiles(config)
 
 func _register_ice_tiles(config: Dictionary = {}) -> void:

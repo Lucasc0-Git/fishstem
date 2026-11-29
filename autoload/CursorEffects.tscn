@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://brpygsrdgx20i"]
+
+[ext_resource type="Script" uid="uid://dmm55rprvsal6" path="res://autoload/CursorEffects.gd" id="1_g77ec"]
+
+[sub_resource type="Gradient" id="Gradient_g77ec"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2a8ad"]
+gradient = SubResource("Gradient_g77ec")
+width = 1000
+height = 1000
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="CursorEffects" type="CanvasLayer" unique_id=255869365]
+script = ExtResource("1_g77ec")
+
+[node name="CursorPos" type="Node2D" parent="." unique_id=801037487]
+unique_name_in_owner = true
+
+[node name="CursorFlashlight" type="PointLight2D" parent="CursorPos" unique_id=80265449]
+unique_name_in_owner = true
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_2a8ad")

@@ -21,3 +21,7 @@ script = ExtResource("1_u1xfj")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1662925645]
 environment = SubResource("Environment_2a8ad")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=287976088]
+unique_name_in_owner = true
+color = Color(0.30566958, 0.3050199, 0.472409, 1)
