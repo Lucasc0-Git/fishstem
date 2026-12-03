@@ -224,7 +224,7 @@ layout_mode = 2
 layout_mode = 2
 icon = ExtResource("6_oj5la")
 id = "upgrade_brush_size_1"
-description = "Brush Size 1"
+description = "Brush Size 1 [br] AAA"
 base_cost = 10
 
 [node name="DEBUGOverlay" type="Control" parent="." unique_id=93092433]

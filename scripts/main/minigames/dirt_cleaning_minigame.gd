@@ -24,9 +24,7 @@ var last_mouse_pos: Vector2
 var brush_size_modifier: float = 1.0
 var current_cleaning_radius: float = 15.0
 
-func start_minigame(config: Dictionary = {}) -> void:
-	if config.has("light_level"):
-		GameManager.main.set_light_level(config.get("light_level", Constants.LightLevels.BRIGHT))
+func _start_minigame(_config: Dictionary = {}) -> void:
 	
 	texture_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	erased_color = Color(dirt_color.r, dirt_color.g, dirt_color.b, 0.0)

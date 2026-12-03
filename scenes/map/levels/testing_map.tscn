@@ -44,6 +44,7 @@ scale = Vector2(0.5, 0.5)
 [node name="Dirt" parent="." index="4" unique_id=1431504748 instance=ExtResource("4_32ge2")]
 position = Vector2(-267, 6)
 difficulty_config = {
+"flashlight": false,
 "light_level": 2
 }
 

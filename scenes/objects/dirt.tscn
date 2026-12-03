@@ -38,6 +38,10 @@ scale_max = 0.5
 script = ExtResource("2_8d64t")
 starts_minigame = true
 minigame_scene = ExtResource("2_8x5d8")
+difficulty_config = {
+"flashlight": false,
+"light_level": 0
+}
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1908073853]
 visible = false

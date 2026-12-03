@@ -9,6 +9,7 @@ var dna: int = 0
 
 
 signal dna_changed()
+signal game_just_loaded()
 
 func _ready() -> void:
 	get_viewport().use_hdr_2d = true

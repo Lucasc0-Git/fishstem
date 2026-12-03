@@ -1,15 +1,15 @@
 [gd_scene format=3 uid="uid://briawxeyv1odu"]
 
 [ext_resource type="Script" uid="uid://ddfpa4o5jcdel" path="res://scripts/main/map.gd" id="1_tqkkf"]
+[ext_resource type="PackedScene" uid="uid://w66p4osrlj17" path="res://scenes/objects/fauna/fish.tscn" id="2_a2pkv"]
 [ext_resource type="PackedScene" uid="uid://c5n4qu77ld4hq" path="res://scenes/map/levels/testing_map.tscn" id="2_tqkkf"]
 
 [node name="Map" type="Node2D" unique_id=345356545]
 process_mode = 1
 script = ExtResource("1_tqkkf")
+fish = ExtResource("2_a2pkv")
 
 [node name="TestingMap" parent="." unique_id=307035010 instance=ExtResource("2_tqkkf")]
-player_starting_pos = Vector2(0, 0)
-player_starting_zoom = Vector2(1, 1)
 
 [node name="Lvl1" type="Node2D" parent="." unique_id=727593971]
 visible = false
@@ -19,3 +19,7 @@ visible = false
 
 [node name="Lvl3" type="Node2D" parent="." unique_id=23585408]
 visible = false
+
+[node name="Flora" type="Node2D" parent="." unique_id=1600267530]
+
+[node name="Fauna" type="Node2D" parent="." unique_id=176817920]

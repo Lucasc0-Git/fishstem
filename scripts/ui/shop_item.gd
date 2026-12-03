@@ -32,11 +32,13 @@ func _set_look() -> void:
 		icon_rect.custom_minimum_size = Vector2(icon_rect.size.y, icon_rect.size.y)
 	if description != "":
 		description_label.text = description
+	if buy_button:
+		buy_button.text = "Buy (%s DNA)" % [base_cost]
 
 func _on_buy_button_pressed() -> void:
 	request_buy.emit(id, base_cost)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if GameManager.dna < base_cost:
 		modulate = disabled_color
 		buy_button.disabled = true

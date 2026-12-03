@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://df0gpgp4ejnlc"]
+
+[ext_resource type="Script" uid="uid://c5fr4y2uhrdch" path="res://scripts/objects/fauna/fauna.gd" id="1_k818o"]
+[ext_resource type="Script" uid="uid://c0nyuh0dbd2si" path="res://scripts/objects/fauna/state_machine/fauna_state.gd" id="2_oq0v6"]
+[ext_resource type="Script" uid="uid://bjf2j1nc1bnya" path="res://scripts/objects/fauna/state_machine/idle.gd" id="3_tj8tt"]
+
+[node name="Fauna" type="Node2D" unique_id=1643469058]
+script = ExtResource("1_k818o")
+
+[node name="StateMachine" type="Node" parent="." unique_id=696254107]
+
+[node name="FaunaState" type="Node" parent="StateMachine" unique_id=1785162498]
+script = ExtResource("2_oq0v6")
+
+[node name="FaunaIdle" type="Node" parent="StateMachine" unique_id=685602751]
+script = ExtResource("3_tj8tt")
+metadata/_custom_type_script = "uid://c0nyuh0dbd2si"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1379334379]

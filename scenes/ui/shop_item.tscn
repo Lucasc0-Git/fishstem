@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://c6xtxrsmcwuom" path="res://icon.svg" id="2_obnp4"]
 
 [node name="ShopItem" type="PanelContainer" unique_id=579119696]
-custom_minimum_size = Vector2(50, 70)
-offset_right = 109.0
-offset_bottom = 60.0
+custom_minimum_size = Vector2(200, 70)
+offset_right = 200.0
+offset_bottom = 78.0
 size_flags_horizontal = 3
 script = ExtResource("1_strbt")
 disabled_color = Color(0.69135684, 0.6913568, 0.69135684, 1)
@@ -36,11 +36,12 @@ expand_mode = 1
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+bbcode_enabled = true
 
 [node name="BuyButton" type="Button" parent="HBoxContainer" unique_id=1510189759]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(70, 70)
 layout_mode = 2
-text = "Buy"
+text = "Buy (0 DNA)"
 
 [connection signal="pressed" from="HBoxContainer/BuyButton" to="." method="_on_buy_button_pressed"]

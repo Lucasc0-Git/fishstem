@@ -3,6 +3,11 @@ extends Node2D
 class_name Map
 
 
+@onready var flora_node: Node2D = $Flora
+@onready var fauna_node: Node2D = $Fauna
+
+@export var fish: PackedScene
+
 signal level_changed(to: Levels)
 
 enum Levels {
@@ -43,6 +48,8 @@ func _apply_lvl_visibility(to: Levels) -> void:
 		else:
 			node.visible = false
 
+
+
 func spawn_ice(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
 	var level_node: Node2D = level_nodes.get(current_level, null)
 	if not level_node: return
@@ -62,3 +69,17 @@ func spawn_dirt(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
 	dirt.scale = _scale
 	dirt.rotation_degrees = _rotation_deg
 	lvl_node.add_child(dirt)
+
+func rm_fauna() -> void:
+	for child in fauna_node.get_children():
+		if child is Fauna:
+			child.queue_free()
+
+func spawn_fauna(scene: PackedScene, pos: Vector2) -> void:
+	var fauna: Fauna = scene.instantiate() as Fauna
+	fauna.global_position = pos
+	fauna_node.add_child(fauna)
+
+func rm_flora() -> void:
+	for child in flora_node.get_children():
+		pass

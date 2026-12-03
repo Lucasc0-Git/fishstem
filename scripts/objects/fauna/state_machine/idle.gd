@@ -1,0 +1,2 @@
+extends FaunaState
+class_name FaunaIdle

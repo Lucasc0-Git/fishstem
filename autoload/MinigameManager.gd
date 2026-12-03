@@ -13,11 +13,12 @@ func launch(scene: PackedScene, config: Dictionary = {}) -> void:
 	get_tree().root.add_child(active_minigame)
 	
 	active_minigame.completed.connect(_on_minigame_completed)
-	active_minigame.start_minigame(config)
+	active_minigame.launch(config)
 	minigame_started.emit()
 
 func _on_minigame_completed(success: bool, rewards: Dictionary) -> void:
 	minigame_finished.emit(success, rewards)
+	CursorEffects.flashlight_active = true
 	active_minigame.cleanup()
 	GameManager.minigame_active = false
 	active_minigame = null

@@ -11,9 +11,7 @@ const TILE_INTACT = Vector2(1, 0)
 const TILE_HALF_BROKEN = Vector2(2, 0)
 const TILE_BROKEN = Vector2(0, 0)
 
-func start_minigame(config: Dictionary = {}) -> void:
-	if config.has("light_level"):
-		GameManager.main.set_light_level(config.get("light_level", Constants.LightLevels.BRIGHT))
+func _start_minigame(config: Dictionary = {}) -> void:
 	_register_ice_tiles(config)
 
 func _register_ice_tiles(config: Dictionary = {}) -> void:
@@ -56,6 +54,3 @@ func _update_tile_visuals(cell: Vector2i) -> void:
 func _check_win_condition() -> void:
 	if ice_health.is_empty():
 		completed.emit(true, rewards)
-
-func cleanup() -> void:
-	queue_free()

@@ -6,7 +6,7 @@ signal interacted()
 @export var starts_minigame: bool = false
 @export var free_after_finishing_minigame: bool = true
 @export var minigame_scene: PackedScene = null
-@export var difficulty_config: Dictionary = {"light_level": Constants.LightLevels.BRIGHT}
+@export var difficulty_config: Dictionary = {"light_level": Constants.LightLevels.BRIGHT, "flashlight": true}
 
 func _ready() -> void:
 	interacted.connect(_on_interacted)

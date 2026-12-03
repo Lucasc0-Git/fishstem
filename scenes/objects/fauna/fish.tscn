@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://w66p4osrlj17"]
+
+[ext_resource type="PackedScene" uid="uid://df0gpgp4ejnlc" path="res://scenes/objects/fauna/fauna.tscn" id="1_tetku"]
+[ext_resource type="Texture2D" uid="uid://u3rtnbr32xra" path="res://textures/fauna/fish.png" id="2_ptlto"]
+
+[node name="Fish" unique_id=1643469058 instance=ExtResource("1_tetku")]
+
+[node name="Sprite2D" parent="." index="1" unique_id=1379334379]
+scale = Vector2(0.195, 0.17500001)
+texture = ExtResource("2_ptlto")

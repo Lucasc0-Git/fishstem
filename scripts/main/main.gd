@@ -16,6 +16,7 @@ func _ready() -> void:
 	_on_level_changed(map.current_level)
 	
 	GameManager.game_loaded = true
+	GameManager.game_just_loaded.emit()
 
 func _input(event: InputEvent) -> void:
 	

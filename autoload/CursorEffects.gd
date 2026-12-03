@@ -6,14 +6,18 @@ extends CanvasLayer
 
 @onready var cursor_pos: Node2D = %CursorPos
 
+var flashlight_active: bool = false:
+	set(value):
+		flashlight_active = value
+		if cursor_flashlight:
+			cursor_flashlight.visible = value
 
 func _ready() -> void:
-	cursor_flashlight.visible = false
+	flashlight_active = false
+	GameManager.game_just_loaded.connect(_on_game_loaded)
 
 func _process(_delta: float) -> void:
 	cursor_pos.position = get_viewport().get_mouse_position()
-	
-	if GameManager.game_loaded:
-		cursor_flashlight.visible = true
-	else:
-		cursor_flashlight.visible = false
+
+func _on_game_loaded() -> void:
+	flashlight_active = true
