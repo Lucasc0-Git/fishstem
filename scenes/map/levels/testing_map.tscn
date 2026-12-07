@@ -15,6 +15,11 @@ width = 200
 height = 200
 fill_from = Vector2(0.76521736, 1)
 
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_ibmh1"]
+vertices = PackedVector2Array(3013, -1295.9922, 3013, 89.46875, 2905.8906, 40.882813, -2003.9063, -1294, 2706.75, 52.109375, 2552.4688, 115.88281, -1997.0234, -433.9922, 2469.5703, 235.04688, 783.6094, 384.9922, 527.53125, 411.9297, 522.9375, 303.45313, 2448.2266, 348.78906, 356.32813, 72.32031, -712.3672, 151.38281, -753.4375, 278.39844, -960.2969, 211.35938, 434.32813, 96.49219, 2404.1172, 518.5078, 2137.1328, 536.96094, 1807.3438, 502.09375, 1110.9063, 394.02344, 488.21094, 176.78125, -1202.5, 153.89063, -1331.1797, 298.52344, -1571.5625, 223.52344, -635.9375, 105.09375, -535.90625, 101.92969, 242.84375, 123.90625, 70.1875, 203.27344, -90.046875, 223.92188, -273.82813, 201.1875, -426.39844, 153.64063)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2), PackedInt32Array(3, 0, 2, 4), PackedInt32Array(3, 4, 5, 6), PackedInt32Array(6, 5, 7), PackedInt32Array(8, 9, 10), PackedInt32Array(6, 7, 11, 12), PackedInt32Array(13, 14, 15), PackedInt32Array(16, 11, 17, 18, 19, 20, 21), PackedInt32Array(22, 23, 24, 6), PackedInt32Array(8, 10, 21, 20), PackedInt32Array(13, 15, 22, 6, 25), PackedInt32Array(26, 25, 6, 12), PackedInt32Array(27, 28, 29, 30, 31, 26), PackedInt32Array(12, 27, 26), PackedInt32Array(12, 11, 16)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2007, -431, -1578, 232, -1328, 310, -1199, 165, -963, 221, -747, 291, -704, 158, -633, 115, -538, 112, -430, 163, -276, 211, -90, 234, 73, 213, 247, 133, 357, 83, 428, 105, 479, 181, 513, 305, 518, 423, 784, 395, 1110, 404, 1806, 512, 2137, 547, 2412, 528, 2458, 351, 2479, 239, 2559, 124, 2709, 62, 2904, 51, 3023, 105, 3023, -1306, -2014, -1304)])
+
 [node name="TestingMap" unique_id=307035010 instance=ExtResource("1_l5mn2")]
 lvl_boundaries = Rect2(-2000, -1300, 5000, 2500)
 
@@ -52,3 +57,6 @@ position = Vector2(2834, 123)
 
 [node name="Dirt2" parent="." index="6" unique_id=1376245278 instance=ExtResource("4_32ge2")]
 position = Vector2(-1611, 6)
+
+[node name="NavigationRegion2D" parent="." index="7" unique_id=1771717112]
+navigation_polygon = SubResource("NavigationPolygon_ibmh1")

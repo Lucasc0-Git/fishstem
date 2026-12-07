@@ -7,7 +7,8 @@ class_name FaunaStateFollowCursor
 
 func physics_update(_delta: float) -> void:
 	var pos: Vector2 = fauna.global_position
-	var dir: Vector2 = pos.direction_to(fauna.fc_target_pos)
+	var next_path_pos: Vector2 = fauna.navigation_agent.get_next_path_position()
+	var dir: Vector2 = pos.direction_to(next_path_pos)
 	var dist_sq: float = pos.distance_squared_to(fauna.fc_target_pos)
 	
 	if dist_sq > fauna.fc_boost_activation_dist * fauna.fc_boost_activation_dist:
@@ -33,3 +34,5 @@ func _on_update_target_pos_timer_timeout() -> void:
 	var dist: float = randf() * radius
 	var random_offset: Vector2 = Vector2.from_angle(angle) * dist
 	fauna.fc_target_pos = fauna.get_global_mouse_position() + random_offset
+	
+	fauna.navigation_agent.target_position = fauna.fc_target_pos

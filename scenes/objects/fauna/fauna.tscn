@@ -27,4 +27,8 @@ metadata/_custom_type_script = "uid://c0nyuh0dbd2si"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1379334379]
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1058920974]
+path_desired_distance = 50.0
+target_desired_distance = 60.0
+
 [connection signal="timeout" from="StateMachine/FaunaFollowCursor/UpdateTargetPosTimer" to="StateMachine/FaunaFollowCursor" method="_on_update_target_pos_timer_timeout"]

@@ -14,6 +14,9 @@ class_name Fauna
 @export var fc_boost_activation_dist: float = 700.0
 
 @onready var state_machine: Node = $StateMachine
+@onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
+@onready var sprite: Sprite2D = $Sprite2D
+
 
 var current_state: FaunaState = null
 var states: Dictionary[String, FaunaState] = {}
@@ -56,6 +59,10 @@ func _physics_process(delta: float) -> void:
 		current_state.physics_update(delta)
 	
 	velocity = velocity.move_toward(target_velocity, current_accel * delta)
+	if target_velocity.x < 0:
+		sprite.flip_h = true
+	else:
+		sprite.flip_h = false
 	
 	global_position += velocity * delta
 

@@ -9,12 +9,11 @@
 process_mode = 1
 script = ExtResource("1_tqkkf")
 fish = ExtResource("2_a2pkv")
-current_level = 1
 
 [node name="TestingMap" parent="." unique_id=307035010 instance=ExtResource("2_tqkkf")]
-visible = false
 
 [node name="Lvl1" parent="." unique_id=1613576650 instance=ExtResource("4_ph54e")]
+visible = false
 
 [node name="Flora" type="Node2D" parent="." unique_id=1600267530]
 
