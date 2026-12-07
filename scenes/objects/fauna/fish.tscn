@@ -4,6 +4,12 @@
 [ext_resource type="Texture2D" uid="uid://u3rtnbr32xra" path="res://textures/fauna/fish.png" id="2_ptlto"]
 
 [node name="Fish" unique_id=1643469058 instance=ExtResource("1_tetku")]
+move_speed = 500.0
+accel = 1600.0
+fc_radius = 80.0
+fc_far_move_speed_mult = 3.0
+fc_allowed_dist_from_target = 60.0
+fc_boost_activation_dist = 450.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1379334379]
 scale = Vector2(0.195, 0.17500001)
