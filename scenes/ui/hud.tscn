@@ -248,7 +248,8 @@ text = "DEBUG OVERLAY. Press F1 to hide.
 
 DEBUG actions:
 
-Add_dna - H"
+Add_dna - H
+Switch_lvl - F2"
 label_settings = SubResource("LabelSettings_o0ah7")
 
 [connection signal="toggled" from="InGameHUD/ShopButton" to="." method="_on_shop_button_toggled"]

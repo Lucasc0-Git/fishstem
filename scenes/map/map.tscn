@@ -3,22 +3,18 @@
 [ext_resource type="Script" uid="uid://ddfpa4o5jcdel" path="res://scripts/main/map.gd" id="1_tqkkf"]
 [ext_resource type="PackedScene" uid="uid://w66p4osrlj17" path="res://scenes/objects/fauna/fish.tscn" id="2_a2pkv"]
 [ext_resource type="PackedScene" uid="uid://c5n4qu77ld4hq" path="res://scenes/map/levels/testing_map.tscn" id="2_tqkkf"]
+[ext_resource type="PackedScene" uid="uid://c5f0xon3htisc" path="res://scenes/map/levels/lvl_1.tscn" id="4_ph54e"]
 
 [node name="Map" type="Node2D" unique_id=345356545]
 process_mode = 1
 script = ExtResource("1_tqkkf")
 fish = ExtResource("2_a2pkv")
+current_level = 1
 
 [node name="TestingMap" parent="." unique_id=307035010 instance=ExtResource("2_tqkkf")]
-
-[node name="Lvl1" type="Node2D" parent="." unique_id=727593971]
 visible = false
 
-[node name="Lvl2" type="Node2D" parent="." unique_id=1287236093]
-visible = false
-
-[node name="Lvl3" type="Node2D" parent="." unique_id=23585408]
-visible = false
+[node name="Lvl1" parent="." unique_id=1613576650 instance=ExtResource("4_ph54e")]
 
 [node name="Flora" type="Node2D" parent="." unique_id=1600267530]
 

@@ -14,4 +14,4 @@ class_name Level
 
 func _draw() -> void:
 	if Engine.is_editor_hint():
-		draw_rect(lvl_boundaries, Color.WHITE, false, 50.0, false)
+		draw_rect(lvl_boundaries, Color.WHITE, false, 10.0, false)

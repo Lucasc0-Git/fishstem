@@ -16,7 +16,6 @@ height = 200
 fill_from = Vector2(0.76521736, 1)
 
 [node name="TestingMap" unique_id=307035010 instance=ExtResource("1_l5mn2")]
-light_level = 5
 lvl_boundaries = Rect2(-2000, -1300, 5000, 2500)
 
 [node name="TestingMapBG" type="TextureRect" parent="." index="0" unique_id=1513153917]

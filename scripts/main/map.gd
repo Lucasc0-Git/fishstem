@@ -13,16 +13,12 @@ signal level_changed(to: Levels)
 enum Levels {
 	TestingMap,
 	Lvl1,
-	Lvl2,
-	Lvl3,
 	
 }
 
 @onready var level_nodes: Dictionary = {
 	Levels.TestingMap: $TestingMap,
 	Levels.Lvl1: $Lvl1,
-	Levels.Lvl2: $Lvl2,
-	Levels.Lvl3: $Lvl3
 }
 
 @export var current_level: Levels = Levels.TestingMap:
@@ -48,6 +44,20 @@ func _apply_lvl_visibility(to: Levels) -> void:
 		else:
 			node.visible = false
 
+func _input(event: InputEvent) -> void:
+	if Engine.is_editor_hint():
+		return
+	
+	if not OS.is_debug_build():
+		return
+	
+	if event.is_action_pressed("DEBUG_switch_lvl"):
+		var new_lvl_id: int = current_level + 1
+		var lvl_count: int = Levels.size()
+		if new_lvl_id > lvl_count - 1:
+			new_lvl_id = 0
+		current_level = new_lvl_id as Levels
+	
 
 
 func spawn_ice(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:
