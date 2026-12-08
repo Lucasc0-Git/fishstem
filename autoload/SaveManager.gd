@@ -14,7 +14,7 @@ func save_game(save_name: String) -> void:
 	
 	var data: SaveData = SaveData.new()
 	data.dna = GameManager.dna
-	
+	data.player_purchased = ShopManager.player_purchased
 	
 	var path := _get_save_path(save_name)
 	var err := ResourceSaver.save(data, path)
@@ -30,6 +30,7 @@ func load_game(save_name: String) -> bool:
 	var data := ResourceLoader.load(path) as SaveData
 	if data:
 		GameManager.dna = data.dna
+		ShopManager.player_purchased = data.player_purchased
 		
 		return true
 	return false

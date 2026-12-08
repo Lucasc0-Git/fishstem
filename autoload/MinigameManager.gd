@@ -11,6 +11,7 @@ func launch(scene: PackedScene, config: Dictionary = {}) -> void:
 	GameManager.minigame_active = true
 	active_minigame = scene.instantiate() as Minigame
 	get_tree().root.add_child(active_minigame)
+	get_tree().paused = true
 	
 	active_minigame.completed.connect(_on_minigame_completed)
 	active_minigame.launch(config)
@@ -18,6 +19,7 @@ func launch(scene: PackedScene, config: Dictionary = {}) -> void:
 
 func _on_minigame_completed(success: bool, rewards: Dictionary) -> void:
 	minigame_finished.emit(success, rewards)
+	get_tree().paused = false
 	CursorEffects.flashlight_active = true
 	active_minigame.cleanup()
 	GameManager.minigame_active = false

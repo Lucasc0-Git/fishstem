@@ -5,6 +5,7 @@
 [ext_resource type="Theme" uid="uid://dbtfoo2xn6vwi" path="res://themes/DefaultTheme.tres" id="2_wsvcx"]
 
 [node name="Minigame" type="Node2D" unique_id=784382624]
+process_mode = 3
 script = ExtResource("1_j055w")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1740923505]

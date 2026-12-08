@@ -31,6 +31,9 @@ enum Levels {
 func _ready() -> void:
 	_apply_lvl_visibility(current_level)
 
+func get_current_lvl_node() -> Level:
+	return level_nodes.get(current_level, null)
+
 func change_level(to: Levels) -> void:
 	current_level = to
 

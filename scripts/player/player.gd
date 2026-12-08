@@ -56,7 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _set_camera_bounds() -> void:
 	if main and main.map:
 		var map: Map = main.map
-		var bounds: Rect2 = map.level_nodes[map.current_level].lvl_boundaries
+		var bounds: Rect2 = map.get_current_lvl_node().lvl_boundaries
 		camera.limit_left = int(bounds.position.x)
 		camera.limit_right = int(bounds.end.x)
 		camera.limit_top = int(bounds.position.y)
@@ -64,7 +64,7 @@ func _set_camera_bounds() -> void:
 
 func _set_player_bounds() -> void:
 	var map: Map = main.map
-	var lvl_bounds: Rect2 = map.level_nodes[map.current_level].lvl_boundaries
+	var lvl_bounds: Rect2 = map.get_current_lvl_node().lvl_boundaries
 	var screen_size := get_viewport_rect().size
 	var camera_zoom: Vector2 = camera.zoom
 	

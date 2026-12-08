@@ -20,7 +20,7 @@ func _apply_global_config(config: Dictionary = {}) -> void:
 
 func cleanup() -> void:
 	if GameManager and GameManager.main:
-		GameManager.main.set_light_level(GameManager.main.map.level_nodes[GameManager.main.map.current_level].light_level)
+		GameManager.main.set_light_level(GameManager.main.map.get_current_lvl_node().light_level)
 	_cleanup()
 	queue_free()
 

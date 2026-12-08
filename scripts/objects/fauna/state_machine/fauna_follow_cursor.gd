@@ -18,7 +18,7 @@ func physics_update(_delta: float) -> void:
 		fauna.current_move_speed = fauna.move_speed * fauna.fc_move_speed_multiplier
 		fauna.current_accel = fauna.accel
 	
-	var velocity: Vector2 = dir * fauna.current_move_speed
+	var velocity: Vector2 = dir * (fauna.current_move_speed + fauna.fc_move_speed_offset)
 	
 	fauna.target_velocity = velocity
 
