@@ -5,7 +5,8 @@
 [ext_resource type="Script" uid="uid://b70osklt5kyf" path="res://scripts/objects/fauna/state_machine/fauna_follow_cursor.gd" id="3_qvq76"]
 [ext_resource type="Script" uid="uid://bjf2j1nc1bnya" path="res://scripts/objects/fauna/state_machine/fauna_idle.gd" id="3_tj8tt"]
 
-[node name="Fauna" type="Node2D" unique_id=1643469058]
+[node name="Fauna" type="CharacterBody2D" unique_id=1040092599]
+collision_layer = 2
 script = ExtResource("1_k818o")
 
 [node name="StateMachine" type="Node" parent="." unique_id=696254107]
@@ -30,5 +31,7 @@ metadata/_custom_type_script = "uid://c0nyuh0dbd2si"
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1058920974]
 path_desired_distance = 50.0
 target_desired_distance = 60.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532232307]
 
 [connection signal="timeout" from="StateMachine/FaunaFollowCursor/UpdateTargetPosTimer" to="StateMachine/FaunaFollowCursor" method="_on_update_target_pos_timer_timeout"]

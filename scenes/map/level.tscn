@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bv4wr3i73dvin" path="res://scripts/map/level.gd" id="1_ibmh1"]
 
-[node name="Level" type="Node2D" unique_id=307035010]
+[node name="Level" type="StaticBody2D" unique_id=1499927398]
 script = ExtResource("1_ibmh1")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1771717112]
-
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1244273033]

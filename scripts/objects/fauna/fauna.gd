@@ -1,4 +1,4 @@
-extends Node2D
+extends CharacterBody2D
 class_name Fauna
 
 @export var behavior: Behaviors = Behaviors.FOLLOW_CURSOR
@@ -22,7 +22,6 @@ class_name Fauna
 
 var current_state: FaunaState = null
 var states: Dictionary[String, FaunaState] = {}
-var velocity: Vector2 = Vector2.ZERO
 var target_velocity: Vector2 = Vector2.ZERO
 var current_move_speed: float = 0.0
 var current_accel: float = 0.0
@@ -109,7 +108,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		sprite.flip_h = false
 	
-	global_position += velocity * delta
+	move_and_slide()
 
 func _process(delta: float) -> void:
 	

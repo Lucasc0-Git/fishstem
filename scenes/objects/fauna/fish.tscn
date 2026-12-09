@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://df0gpgp4ejnlc" path="res://scenes/objects/fauna/fauna.tscn" id="1_tetku"]
 [ext_resource type="Texture2D" uid="uid://u3rtnbr32xra" path="res://textures/fauna/fish.png" id="2_ptlto"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_ptlto"]
+
 [node name="Fish" unique_id=1643469058 instance=ExtResource("1_tetku")]
 action_after_lvl_change = 3
 move_speed = 500.0
@@ -14,5 +16,9 @@ fc_boost_activation_dist = 450.0
 fc_move_speed_randomizer = 200.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1379334379]
+position = Vector2(0, 4.0000005)
 scale = Vector2(0.115, 0.095)
 texture = ExtResource("2_ptlto")
+
+[node name="CollisionShape2D" parent="." index="3" unique_id=1532232307]
+shape = SubResource("CircleShape2D_ptlto")
