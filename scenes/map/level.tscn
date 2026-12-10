@@ -6,3 +6,7 @@
 script = ExtResource("1_ibmh1")
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1771717112]
+unique_name_in_owner = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1541303045]
+unique_name_in_owner = true

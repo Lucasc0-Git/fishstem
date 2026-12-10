@@ -16,7 +16,7 @@ fc_boost_activation_dist = 450.0
 fc_move_speed_randomizer = 200.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1379334379]
-position = Vector2(0, 4.0000005)
+position = Vector2(0, -9.536743e-07)
 scale = Vector2(0.115, 0.095)
 texture = ExtResource("2_ptlto")
 

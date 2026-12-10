@@ -16,7 +16,7 @@ enum Levels {
 	
 }
 
-@onready var level_nodes: Dictionary = {
+@onready var level_nodes: Dictionary[Levels, Level] = {
 	Levels.TestingMap: $TestingMap,
 	Levels.Lvl1: $Lvl1,
 }
@@ -25,11 +25,11 @@ enum Levels {
 	set(value):
 		current_level = value
 		if is_node_ready():
-			_apply_lvl_visibility(value)
+			_toggle_lvls()
 			level_changed.emit(value)
 
 func _ready() -> void:
-	_apply_lvl_visibility(current_level)
+	_toggle_lvls()
 
 func get_current_lvl_node() -> Level:
 	return level_nodes.get(current_level, null)
@@ -37,15 +37,12 @@ func get_current_lvl_node() -> Level:
 func change_level(to: Levels) -> void:
 	current_level = to
 
-func _apply_lvl_visibility(to: Levels) -> void:
-	var level_node: Node = level_nodes.get(to, null)
+func _toggle_lvls() -> void:
+	var level_node: Level = get_current_lvl_node()
 	if not level_node: return
 	
-	for node in level_nodes.values():
-		if node == level_node:
-			node.visible = true
-		else:
-			node.visible = false
+	for node: Level in level_nodes.values():
+		node.toggle_lvl(node == level_node)
 
 func _input(event: InputEvent) -> void:
 	if Engine.is_editor_hint():
