@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bm73mgu2oge7q"]
+
+[ext_resource type="Script" uid="uid://bkqhbqvvvui00" path="res://scripts/ui/hotbar_slot.gd" id="1_8ds5q"]
+
+[node name="HotbarSlot" type="Button" unique_id=2056258554]
+custom_minimum_size = Vector2(100, 100)
+offset_right = 8.0
+offset_bottom = 8.0
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("1_8ds5q")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -5,9 +5,12 @@ class_name Shop
 @onready var flora_container: ScrollContainer = %Flora
 @onready var fauna_container: ScrollContainer = %Fauna
 @onready var upgrades_container: ScrollContainer = %Upgrades
+@onready var items_container: ScrollContainer = %Items
+
 @onready var containers: Array[Node] = [
 	flora_container,
 	fauna_container,
+	items_container,
 	upgrades_container
 ]
 
@@ -39,9 +42,12 @@ func _on_player_purchase_requested(id: String, base_cost: int) -> void:
 		return
 	if base_cost > GameManager.dna:
 		return
+	var node: ShopItem = shop_items[id]
 	GameManager.remove_dna(base_cost)
+	if node.is_item:
+		ShopManager.add_inventory_item(id, 1)
+		return
 	ShopManager.buy_shop_item(id)
 	if id in shop_items:
-		var node: ShopItem = shop_items[id]
 		shop_items.erase(id)
 		node.queue_free()

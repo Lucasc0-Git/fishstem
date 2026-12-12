@@ -3,12 +3,21 @@
 [ext_resource type="Script" uid="uid://desyhk15fndx8" path="res://scripts/ui/hud.gd" id="1_0mwgc"]
 [ext_resource type="Script" uid="uid://dvpvv5bk36nw6" path="res://scripts/ui/pause_menu.gd" id="2_hqnrr"]
 [ext_resource type="Theme" uid="uid://dbtfoo2xn6vwi" path="res://themes/DefaultTheme.tres" id="3_bo48s"]
+[ext_resource type="Script" uid="uid://ctx3yurfq44ni" path="res://scripts/ui/hotbar.gd" id="3_h022r"]
+[ext_resource type="PackedScene" uid="uid://bm73mgu2oge7q" path="res://scenes/ui/hotbar_slot.tscn" id="4_4jqwt"]
 [ext_resource type="PackedScene" uid="uid://cbhswcbvrqt7w" path="res://scenes/ui/shop_item.tscn" id="4_8qguk"]
 [ext_resource type="Script" uid="uid://d2udyl6ax5foa" path="res://scripts/ui/shop.gd" id="4_136eg"]
+[ext_resource type="PackedScene" uid="uid://blk3wg1ht1cjj" path="res://scenes/main/minigames/fish_feeding_minigame.tscn" id="5_kicr4"]
 [ext_resource type="Texture2D" uid="uid://c6xtxrsmcwuom" path="res://icon.svg" id="6_oj5la"]
+[ext_resource type="Texture2D" uid="uid://w5nnnkgoannb" path="res://textures/fish_food_bowl.png" id="7_gss2c"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2a8ad"]
 font_size = 30
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kicr4"]
+
+[sub_resource type="Theme" id="Theme_4jqwt"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_kicr4")
 
 [sub_resource type="LabelSettings" id="LabelSettings_kx0co"]
 font_size = 43
@@ -61,6 +70,53 @@ grow_vertical = 2
 theme = ExtResource("3_bo48s")
 toggle_mode = true
 text = "SHOP"
+
+[node name="InventoryBox" type="VBoxContainer" parent="InGameHUD" unique_id=1028733844]
+custom_minimum_size = Vector2(200, 500)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 100.0
+offset_bottom = 600.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Hotbar" type="Control" parent="InGameHUD" unique_id=2072397374]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_h022r")
+
+[node name="PanelContainer" type="PanelContainer" parent="InGameHUD/Hotbar" unique_id=764473742]
+custom_minimum_size = Vector2(750, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_top = -180.0
+offset_right = 850.0
+offset_bottom = -80.0
+grow_vertical = 0
+mouse_filter = 2
+theme = SubResource("Theme_4jqwt")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="InGameHUD/Hotbar/PanelContainer" unique_id=142116595]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HotbarSlot" parent="InGameHUD/Hotbar/PanelContainer/HBoxContainer" unique_id=2056258554 instance=ExtResource("4_4jqwt")]
+layout_mode = 2
+texture = ExtResource("7_gss2c")
+needed_upgrades = Array[String](["base_fish"])
+minigame = ExtResource("5_kicr4")
 
 [node name="PauseMenu" type="Control" parent="." unique_id=215487416]
 process_mode = 3
@@ -198,16 +254,43 @@ layout_mode = 2
 [node name="ShopItem" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Fauna/MarginContainer/VBoxContainer" unique_id=992747648 instance=ExtResource("4_8qguk")]
 layout_mode = 2
 icon = ExtResource("6_oj5la")
-id = "fauna_fsh"
+id = "base_fish"
 description = "A fsh"
 base_cost = 10
 
-[node name="Upgrades" type="ScrollContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1698175296]
+[node name="Items" type="ScrollContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=276882091]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 677)
 layout_mode = 2
 horizontal_scroll_mode = 0
 metadata/_tab_index = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Items" unique_id=1031922148]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Items/MarginContainer" unique_id=408219554]
+layout_mode = 2
+
+[node name="ShopItem" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Items/MarginContainer/VBoxContainer" unique_id=125173531 instance=ExtResource("4_8qguk")]
+layout_mode = 2
+icon = ExtResource("7_gss2c")
+id = "fish_food_bowl"
+description = "Fish Food Bowl"
+base_cost = 5
+is_item = true
+
+[node name="Upgrades" type="ScrollContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer" unique_id=1698175296]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 677)
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 3
 
 [node name="MarginContainer" type="MarginContainer" parent="Shop/PanelContainer/MarginContainer/VBoxContainer/TabContainer/Upgrades" unique_id=811112627]
 layout_mode = 2

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://0yh7il6oeppp"]
+
+[ext_resource type="Texture2D" uid="uid://w5nnnkgoannb" path="res://textures/fish_food_bowl.png" id="1_5nues"]
+[ext_resource type="Script" uid="uid://cp10bf7q0k3xo" path="res://scripts/ui/inventory_item.gd" id="1_x4amh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qm2v3"]
+
+[sub_resource type="Theme" id="Theme_5nues"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_qm2v3")
+
+[node name="InventoryItem" type="PanelContainer" unique_id=296780285]
+custom_minimum_size = Vector2(100, 40)
+offset_right = 100.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+mouse_filter = 2
+theme = SubResource("Theme_5nues")
+script = ExtResource("1_x4amh")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1258213957]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=957944538]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("1_5nues")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=806779307]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 1

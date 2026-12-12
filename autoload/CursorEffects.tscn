@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brpygsrdgx20i"]
 
 [ext_resource type="Script" uid="uid://dmm55rprvsal6" path="res://autoload/CursorEffects.gd" id="1_g77ec"]
+[ext_resource type="Texture2D" uid="uid://w5nnnkgoannb" path="res://textures/fish_food_bowl.png" id="2_xrhpu"]
 
 [sub_resource type="Gradient" id="Gradient_g77ec"]
 interpolation_mode = 2
@@ -15,7 +16,9 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
 [node name="CursorEffects" type="CanvasLayer" unique_id=255869365]
+process_mode = 3
 script = ExtResource("1_g77ec")
+fish_food_bowl_use_rotation = 120.0
 
 [node name="CursorPos" type="Node2D" parent="." unique_id=801037487]
 unique_name_in_owner = true
@@ -24,3 +27,8 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_2a8ad")
+
+[node name="FishFoodBowl" type="Sprite2D" parent="CursorPos" unique_id=403398444]
+unique_name_in_owner = true
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_xrhpu")

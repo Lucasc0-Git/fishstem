@@ -58,8 +58,8 @@ func _input(event: InputEvent) -> void:
 			new_lvl_id = 0
 		current_level = new_lvl_id as Levels
 	
-	if event.is_action_pressed("interact"):
-		spawn_fauna(fish, get_global_mouse_position())
+	#if event.is_action_pressed("interact"):
+	#	spawn_fauna(fish, get_global_mouse_position())
 
 
 func spawn_ice(pos: Vector2, _scale: Vector2, _rotation_deg: float) -> void:

@@ -12,7 +12,7 @@ class_name ShopItem
 		_set_look()
 @export var base_cost: int = 0
 @export var disabled_color: Color = Color(1, 1, 1)
-
+@export var is_item: bool = false
 
 @onready var icon_rect: TextureRect = %Icon
 @onready var description_label: RichTextLabel = %Description

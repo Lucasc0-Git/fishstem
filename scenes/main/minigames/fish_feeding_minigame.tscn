@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://blk3wg1ht1cjj"]
+
+[ext_resource type="PackedScene" uid="uid://0hepmx8sj2di" path="res://scenes/main/minigames/minigame.tscn" id="1_cdux2"]
+[ext_resource type="Script" uid="uid://c76o5woxx1li4" path="res://scripts/main/minigames/fish_feeding_minigame.gd" id="2_042ss"]
+
+[sub_resource type="Gradient" id="Gradient_042ss"]
+colors = PackedColorArray(0, 0, 0.5803922, 1, 0, 0.6, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kk1tp"]
+gradient = SubResource("Gradient_042ss")
+width = 500
+height = 500
+fill_from = Vector2(0.32905984, 1)
+
+[node name="FishFeedingMinigame" unique_id=784382624 instance=ExtResource("1_cdux2")]
+script = ExtResource("2_042ss")
+needed_interactions = 10
+interaction_cooldown = 0.5
+rewards = {
+"dna": 0
+}
+
+[node name="InteractionCooldownTimer" type="Timer" parent="." index="2" unique_id=1463396713]
+one_shot = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="3" unique_id=529418782]
+scale = Vector2(4.036, 2.32)
+texture = SubResource("GradientTexture2D_kk1tp")
+
+[connection signal="timeout" from="InteractionCooldownTimer" to="." method="_on_interaction_cooldown_timer_timeout"]
