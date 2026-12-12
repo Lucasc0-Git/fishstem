@@ -1,6 +1,7 @@
 extends Minigame
 class_name FishFeedingMinigame
 
+@export var needed_item: String = ""
 @export var needed_interactions: int = 10
 @export var interaction_cooldown: float = 0.5
 
@@ -26,7 +27,9 @@ func _input(event: InputEvent) -> void:
 func _on_interacted() -> void:
 	interactions += 1
 	if interactions >= needed_interactions:
-		completed.emit(true, {})
+		if ShopManager.get_inventory_item_count(needed_item) > 0:
+			ShopManager.consume_inventory_item(needed_item, 1)
+		completed.emit(true, rewards)
 
 func _on_interaction_cooldown_timer_timeout() -> void:
 	_can_interact = true

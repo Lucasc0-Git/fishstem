@@ -14,10 +14,12 @@ fill_from = Vector2(0.32905984, 1)
 
 [node name="FishFeedingMinigame" unique_id=784382624 instance=ExtResource("1_cdux2")]
 script = ExtResource("2_042ss")
+needed_item = "fish_food_bowl"
 needed_interactions = 10
 interaction_cooldown = 0.5
 rewards = {
-"dna": 0
+"dna": 0,
+"spawn_fauna": "base_fish"
 }
 
 [node name="InteractionCooldownTimer" type="Timer" parent="." index="2" unique_id=1463396713]

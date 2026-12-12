@@ -43,3 +43,6 @@ func _on_minigame_finished(_success: bool, rewards: Dictionary) -> void:
 	for reward in rewards:
 		if reward == "dna":
 			GameManager.add_dna(rewards[reward])
+		if reward == "spawn_fauna":
+			for i in range(10):
+				map.spawn_fauna(map.fish, Vector2(randf_range(-150, 150), randf_range(-150, 150)))
