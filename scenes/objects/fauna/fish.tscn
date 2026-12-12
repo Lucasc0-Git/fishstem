@@ -7,13 +7,16 @@
 
 [node name="Fish" unique_id=1643469058 instance=ExtResource("1_tetku")]
 action_after_lvl_change = 3
-move_speed = 500.0
+min_move_speed = 400.0
+max_move_speed = 700.0
 accel = 2500.0
+life_span = 360.0
+grown_texture = ExtResource("2_ptlto")
+baby_scale = Vector2(0.5, 0.5)
 fc_radius = 80.0
 fc_far_move_speed_mult = 3.0
 fc_allowed_dist_from_target = 60.0
 fc_boost_activation_dist = 450.0
-fc_move_speed_randomizer = 200.0
 
 [node name="Sprite2D" parent="." index="1" unique_id=1379334379]
 position = Vector2(0, -9.536743e-07)

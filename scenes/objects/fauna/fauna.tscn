@@ -34,4 +34,9 @@ target_desired_distance = 60.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532232307]
 
+[node name="GrowthTimer" type="Timer" parent="." unique_id=1852794552]
+
+[node name="LifeSpanTimer" type="Timer" parent="." unique_id=1792634301]
+
 [connection signal="timeout" from="StateMachine/FaunaFollowCursor/UpdateTargetPosTimer" to="StateMachine/FaunaFollowCursor" method="_on_update_target_pos_timer_timeout"]
+[connection signal="timeout" from="GrowthTimer" to="." method="_on_growth_timer_timeout"]
