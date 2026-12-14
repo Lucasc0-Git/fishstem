@@ -25,6 +25,7 @@ var brush_size_modifier: float = 1.0
 var current_cleaning_radius: float = 15.0
 
 func _start_minigame(_config: Dictionary = {}) -> void:
+	CursorEffects.scrubber_active = true
 	
 	texture_rect.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	erased_color = Color(dirt_color.r, dirt_color.g, dirt_color.b, 0.0)
@@ -64,10 +65,12 @@ func _input(event: InputEvent) -> void:
 	
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
+			CursorEffects.activate(CursorEffects.Tools.SCRUBBER)
 			is_cleaning = true
 			last_mouse_pos = event.position
 			clean_line(last_mouse_pos, event.position)
 		else:
+			CursorEffects.unactivate(CursorEffects.Tools.SCRUBBER)
 			is_cleaning = false
 	elif event is InputEventMouseMotion and is_cleaning:
 		clean_line(last_mouse_pos, event.position)
@@ -131,6 +134,9 @@ func _update_brush_size() -> void:
 	# And so on
 	
 	current_cleaning_radius *= brush_size_modifier
+
+func _cleanup() -> void:
+	CursorEffects.scrubber_active = false
 
 func _on_shop_item_purchased(_id: String) -> void:
 	_update_brush_size()
