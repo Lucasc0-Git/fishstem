@@ -18,9 +18,9 @@ func launch(scene: PackedScene, config: Dictionary = {}) -> void:
 	minigame_started.emit()
 
 func _on_minigame_completed(success: bool, rewards: Dictionary) -> void:
-	minigame_finished.emit(success, rewards)
 	get_tree().paused = false
 	CursorEffects.flashlight_active = true
 	active_minigame.cleanup()
 	GameManager.minigame_active = false
 	active_minigame = null
+	minigame_finished.emit(success, rewards)
