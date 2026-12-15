@@ -44,14 +44,25 @@ func _has_enough_needed_items(needed_items: Dictionary) -> bool:
 		return false
 	return true
 
+func _remove_needed_items_from_inventory(needed_items: Dictionary) -> void:
+	for item in needed_items:
+		ShopManager.consume_inventory_item(item, needed_items.get(item, 0))
+
 func _on_hotbar_slot_interacted(action: HotbarSlot.ActionsOnInteract, args: Dictionary) -> void:
 	match action:
 		HotbarSlot.ActionsOnInteract.START_MINIGAME:
+			var uses_needed_items: bool = false
 			if args.has("needed_items"):
+				uses_needed_items = true
 				if not _has_enough_needed_items(args.get("needed_items", {})):
 					return
 			if args.has("minigame"):
 				MinigameManager.launch(args.get("minigame"))
+				if uses_needed_items:
+					var finished_values: Array = await MinigameManager.minigame_finished
+					var success: bool = finished_values[0]
+					if success:
+						_remove_needed_items_from_inventory(args.get("needed_items", {}))
 		_:
 			pass
 

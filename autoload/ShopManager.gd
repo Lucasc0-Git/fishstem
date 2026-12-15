@@ -6,7 +6,9 @@ var player_purchased: Dictionary[String, bool] = {}
 var player_inventory: Dictionary[String, int] = {}
 
 var item_textures: Dictionary[String, Texture2D] = {
-	"fish_food_bowl": preload("res://textures/fish_food_bowl.png")
+	"fish_food_bowl": preload("res://textures/fish_food_bowl.png"),
+	"fish_food": preload("res://textures/fish_food.png"),
+	
 }
 
 signal shop_item_purchased(id: String)

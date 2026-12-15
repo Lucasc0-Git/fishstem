@@ -117,6 +117,9 @@ layout_mode = 2
 texture = ExtResource("7_gss2c")
 needed_upgrades = Array[String](["base_fish"])
 minigame = ExtResource("5_kicr4")
+needed_items = Dictionary[String, int]({
+"fish_food_bowl": 1
+})
 
 [node name="PauseMenu" type="Control" parent="." unique_id=215487416]
 process_mode = 3
