@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://bdvggwma743u0"]
+
+[ext_resource type="Script" uid="uid://cv4cjifnmqvf6" path="res://scripts/ui/load_scene.gd" id="1_50vdu"]
+[ext_resource type="PackedScene" uid="uid://4o5rgbfkib01" path="res://scenes/ui/load_scene_component.tscn" id="2_83m3a"]
+[ext_resource type="Theme" uid="uid://dbtfoo2xn6vwi" path="res://themes/DefaultTheme.tres" id="3_y30mm"]
+
+[sub_resource type="Gradient" id="Gradient_83m3a"]
+colors = PackedColorArray(1.540184e-06, 5.7756904e-07, 0.6080944, 1, 2.7434528e-06, 0.48833257, 0.48896313, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g6wjn"]
+gradient = SubResource("Gradient_83m3a")
+width = 100
+height = 100
+fill_from = Vector2(0.48433048, 1)
+
+[node name="LoadScene" type="Control" unique_id=1122663288]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_50vdu")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1057439127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_g6wjn")
+
+[node name="LoadSceneComponent" parent="." unique_id=299272298 instance=ExtResource("2_83m3a")]
+layout_mode = 1
+offset_left = -350.0
+offset_top = -400.0
+offset_right = 350.0
+offset_bottom = 400.0
+mouse_filter = 1
+action = 1
+
+[node name="BackButton" type="Button" parent="." unique_id=1823269372]
+custom_minimum_size = Vector2(200, 60)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 150.0
+offset_top = -130.0
+offset_right = 350.0
+offset_bottom = -70.0
+grow_vertical = 0
+theme = ExtResource("3_y30mm")
+text = "Back"
+
+[connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

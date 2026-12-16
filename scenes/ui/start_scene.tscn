@@ -35,6 +35,11 @@ layout_mode = 2
 theme = ExtResource("2_24nho")
 text = "Play"
 
+[node name="LoadButton" type="Button" parent="Control/VBoxContainer" unique_id=539244542]
+layout_mode = 2
+theme = ExtResource("2_24nho")
+text = "Load"
+
 [node name="QuitButton" type="Button" parent="Control/VBoxContainer" unique_id=1577461001]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
@@ -53,4 +58,5 @@ mouse_filter = 2
 color = Color(1.92523e-06, 0, 0.6081046, 1)
 
 [connection signal="pressed" from="Control/VBoxContainer/StartGameButton" to="." method="_on_start_game_button_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/LoadButton" to="." method="_on_load_button_pressed"]
 [connection signal="pressed" from="Control/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

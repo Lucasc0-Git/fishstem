@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://4o5rgbfkib01"]
+
+[ext_resource type="Script" uid="uid://b078ygyjqaqv5" path="res://scripts/ui/load_scene_component.gd" id="1_j2ylq"]
+[ext_resource type="Theme" uid="uid://dbtfoo2xn6vwi" path="res://themes/DefaultTheme.tres" id="2_rblnq"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_vbawl"]
+color = Color(1, 1, 1, 1)
+grow_begin = -10.0
+grow_end = -10.0
+thickness = 2
+
+[sub_resource type="Theme" id="Theme_vnpcx"]
+HSeparator/styles/separator = SubResource("StyleBoxLine_vbawl")
+
+[node name="LoadSceneComponent" type="PanelContainer" unique_id=299272298]
+custom_minimum_size = Vector2(700, 800)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_j2ylq")
+save_placeholder_text = "Save Name"
+load_placeholder_text = "New Save"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=21995643]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1618272633]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=1977201365]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 0
+
+[node name="LineEdit" type="LineEdit" parent="VBoxContainer/HBoxContainer/MarginContainer" unique_id=2025992349]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("2_rblnq")
+placeholder_text = "TS TEXT IN EXPORT OF ROOT"
+alignment = 1
+
+[node name="SaveButtonContainer" type="MarginContainer" parent="VBoxContainer/HBoxContainer" unique_id=2144786327]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 5
+
+[node name="SaveButton" type="Button" parent="VBoxContainer/HBoxContainer/SaveButtonContainer" unique_id=2102589787]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme = ExtResource("2_rblnq")
+theme_override_font_sizes/font_size = 24
+text = "Save"
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=2014236625]
+layout_mode = 2
+theme = SubResource("Theme_vnpcx")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=539739555]
+custom_minimum_size = Vector2(700, 725)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="SaveContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1950854105]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+
+[node name="SaveListUpdateTimer" type="Timer" parent="." unique_id=1889708700]
+wait_time = 0.5
+autostart = true
+
+[connection signal="text_changed" from="VBoxContainer/HBoxContainer/MarginContainer/LineEdit" to="." method="_on_line_edit_text_changed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/SaveButtonContainer/SaveButton" to="." method="_on_save_button_pressed"]
+[connection signal="timeout" from="SaveListUpdateTimer" to="." method="_on_save_list_update_timer_timeout"]

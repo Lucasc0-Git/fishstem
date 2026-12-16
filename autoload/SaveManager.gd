@@ -16,6 +16,7 @@ func save_game(save_name: String) -> void:
 	data.dna = GameManager.dna
 	data.player_purchased = ShopManager.player_purchased
 	data.player_inventory = ShopManager.player_inventory
+	data.player_pos = GameManager.main.player.global_position
 	
 	var path := _get_save_path(save_name)
 	var err := ResourceSaver.save(data, path)
@@ -23,6 +24,8 @@ func save_game(save_name: String) -> void:
 		push_error("Failed to save '%s': %s" % [save_name, err])
 
 func load_game(save_name: String) -> bool:
+	if save_name == "":
+		return false
 	var path := _get_save_path(save_name)
 	if not ResourceLoader.exists(path):
 		push_warning("Save file not found: " + path)
@@ -33,6 +36,7 @@ func load_game(save_name: String) -> bool:
 		GameManager.dna = data.dna
 		ShopManager.player_purchased = data.player_purchased
 		ShopManager.player_inventory = data.player_inventory
+		GameManager.main.player.global_position = data.player_pos
 		return true
 	return false
 

@@ -3,6 +3,8 @@ class_name Constants
 
 const MAIN_SCENE_FILEPATH: String = "res://scenes/main/main.tscn"
 const START_SCENE_FILEPATH: String = "res://scenes/ui/start_scene.tscn"
+const SAVE_UI_BUTTON_FILEPATH: String = "res://scenes/ui/save_panel.tscn"
+const LOAD_SCENE_FILEPATH: String = "res://scenes/ui/load_scene.tscn"
 
 enum LightLevels {
 	BRIGHT,

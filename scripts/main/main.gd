@@ -4,6 +4,7 @@ class_name Main
 @onready var map: Map = $Map
 @onready var hud: HUD = $HUD
 @onready var canvas_modulate: CanvasModulate = %CanvasModulate
+@onready var player: Player = $Player
 
 
 func _ready() -> void:

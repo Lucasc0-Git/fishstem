@@ -17,7 +17,7 @@ func change_scene_to_file(file_path: String) -> void:
 		get_tree().change_scene_to_file(file_path)
 	await _trans_show()
 
-func transition_callback(callable: Callable, args: Array) -> void:
+func transition_callback(callable: Callable, args: Array = []) -> void:
 	await _trans_hide()
 	callable.call(args)
 	await _trans_show()

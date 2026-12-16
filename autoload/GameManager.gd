@@ -30,9 +30,10 @@ func set_dna(amount: int) -> void:
 	dna = amount
 	dna_changed.emit()
 
-func start_game(_save_name: String = "save not made :P") -> void:
+func start_game(save_name: String = "") -> void:
 	print("starting the game")
-	await SceneTransition.change_scene_to_file(Constants.MAIN_SCENE_FILEPATH)
+	await SceneTransition.transition_callback(func(_args: Variant = []) -> void: get_tree().change_scene_to_file(Constants.MAIN_SCENE_FILEPATH); SaveManager.load_game(save_name))
+	
 	get_tree().paused = false
 
 ## Helper functions
