@@ -27,7 +27,6 @@ func _ready() -> void:
 			line_edit.placeholder_text = load_placeholder_text
 			save_button_container.visible = false
 	
-	print("Action is: ", action)
 	print("Saves found: ", SaveManager.get_all_saves())
 	
 	line_edit.text = ""
@@ -45,16 +44,27 @@ func _reset_save_list() -> void:
 		save_node.text = save
 		save_node.name = save
 		save_node.save_button_pressed.connect(_on_save_node_pressed)
+		save_node.edit_pressed.connect(_on_save_edit_requested)
+		save_node.delete_pressed.connect(_on_save_delete_requested)
 	
 	var children: Array = save_container.get_children()
 	children.sort_custom(func(a: Node, b: Node) -> bool: return a.name.naturalnocasecmp_to(b.name) < 0)
 	for i in range(children.size()):
 		save_container.move_child(children[i], i)
 
+func _on_save_edit_requested(_save_node: SaveUIButton) -> void:
+	pass
+
+func _on_save_delete_requested(save: String) -> void:
+	if save != "":
+		SaveManager.delete_save(save)
+		_reset_save_list()
+
 func _on_save_node_pressed(save: String) -> void:
 	match action:
 		Actions.SAVE:
 			save_requested.emit(save)
+			line_edit.text = ""
 		Actions.LOAD:
 			load_requested.emit(save)
 
@@ -77,3 +87,4 @@ func _on_save_button_pressed() -> void:
 	if text == "": return
 	text = text.validate_filename()
 	save_requested.emit(text)
+	line_edit.text = ""

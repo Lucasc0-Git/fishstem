@@ -6,7 +6,7 @@ var game_loaded: bool = false
 var minigame_active: bool = false
 
 var dna: int = 0
-
+var _loaded_data: SaveData = null
 
 signal dna_changed()
 signal game_just_loaded()
@@ -32,7 +32,13 @@ func set_dna(amount: int) -> void:
 
 func start_game(save_name: String = "") -> void:
 	print("starting the game")
-	await SceneTransition.transition_callback(func(_args: Variant = []) -> void: get_tree().change_scene_to_file(Constants.MAIN_SCENE_FILEPATH); SaveManager.load_game(save_name))
+	if save_name != "":
+		print("Loading save: ", save_name)
+	await SceneTransition.transition_callback(
+		func(_args: Variant = []) -> void: 
+			get_tree().change_scene_to_file(Constants.MAIN_SCENE_FILEPATH) 
+			SaveManager.load_game(save_name)
+	)
 	
 	get_tree().paused = false
 

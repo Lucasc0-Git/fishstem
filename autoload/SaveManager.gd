@@ -33,11 +33,14 @@ func load_game(save_name: String) -> bool:
 	
 	var data := ResourceLoader.load(path) as SaveData
 	if data:
-		GameManager.dna = data.dna
-		ShopManager.player_purchased = data.player_purchased
-		ShopManager.player_inventory = data.player_inventory
-		GameManager.main.player.global_position = data.player_pos
+		GameManager._loaded_data = data
 		return true
+		
+	#if data:
+	#	GameManager.dna = data.dna
+	#	ShopManager.player_purchased = data.player_purchased
+	#	ShopManager.player_inventory = data.player_inventory
+	#	GameManager.main.player.global_position = data.player_pos
 	return false
 
 func get_all_saves() -> Array[String]:

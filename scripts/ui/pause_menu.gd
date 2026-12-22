@@ -65,9 +65,11 @@ func _on_load_requested(save_name: String) -> void:
 func _on_save_requested(save_name: String) -> void:
 	SaveManager.save_game(save_name)
 	save_scene_component._reset_save_list()
+	_on_back_button_pressed()
 
 func _on_back_button_pressed() -> void:
 	back_button.hide()
 	load_scene_component.hide()
 	save_scene_component.hide()
 	menu_container.show()
+	load_scene_component.line_edit.text = ""

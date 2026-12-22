@@ -54,4 +54,5 @@ grow_vertical = 0
 theme = ExtResource("3_y30mm")
 text = "Back"
 
+[connection signal="load_requested" from="LoadSceneComponent" to="." method="_on_load_scene_component_load_requested"]
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

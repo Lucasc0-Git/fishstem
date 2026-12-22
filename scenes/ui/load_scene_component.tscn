@@ -23,7 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_j2ylq")
 save_placeholder_text = "Save Name"
-load_placeholder_text = "New Save"
+load_placeholder_text = "Filter names"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=21995643]
 layout_mode = 2
@@ -69,9 +69,16 @@ custom_minimum_size = Vector2(700, 725)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="SaveContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=1950854105]
-unique_name_in_owner = true
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/ScrollContainer" unique_id=388053474]
 custom_minimum_size = Vector2(700, 0)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SaveContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer/MarginContainer" unique_id=1950854105]
+unique_name_in_owner = true
 layout_mode = 2
 
 [node name="SaveListUpdateTimer" type="Timer" parent="." unique_id=1889708700]

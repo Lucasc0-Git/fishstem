@@ -9,6 +9,7 @@ class_name Main
 
 func _ready() -> void:
 	GameManager.main = self
+	_apply_loaded_data()
 	
 	map.level_changed.connect(_on_level_changed)
 	MinigameManager.minigame_started.connect(_on_minigame_started)
@@ -19,10 +20,15 @@ func _ready() -> void:
 	GameManager.game_loaded = true
 	GameManager.game_just_loaded.emit()
 
+func _apply_loaded_data() -> void:
+	if GameManager._loaded_data:
+		var data: SaveData = GameManager._loaded_data
+		GameManager.dna = data.dna
+		ShopManager.player_purchased = data.player_purchased
+		ShopManager.player_inventory = data.player_inventory
+		player.global_position = data.player_pos
+
 func _input(event: InputEvent) -> void:
-	
-	
-	
 	
 	if event.is_action_pressed("DEBUG_add_dna"):
 		GameManager.add_dna(50)
