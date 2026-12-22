@@ -5,7 +5,11 @@ class_name Main
 @onready var hud: HUD = $HUD
 @onready var canvas_modulate: CanvasModulate = %CanvasModulate
 @onready var player: Player = $Player
+@onready var ocean_current_timer: Timer = %OceanCurrentChangeTimer
 
+var current_ocean_current: Vector2 = Vector2.ZERO
+@export var min_ocean_current_change_time: float = 20.0
+@export var max_ocean_current_change_time: float = 250.0
 
 func _ready() -> void:
 	GameManager.main = self
@@ -53,3 +57,10 @@ func _on_minigame_finished(_success: bool, rewards: Dictionary) -> void:
 		if reward == "spawn_fauna":
 			for i in range(10):
 				map.spawn_fauna(map.fish, Vector2(randf_range(-150, 150), randf_range(-150, 150)))
+
+func randomize_ocean_current() -> void:
+	current_ocean_current = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)).normalized()
+
+func _on_ocean_current_change_timer_timeout() -> void:
+	randomize_ocean_current()
+	ocean_current_timer.start(randf_range(min_ocean_current_change_time, max_ocean_current_change_time))
